@@ -24,4 +24,4 @@ _This activity has been created as part of the 42 curriculum by nephcohe_
 
 <!-- FOOTER -->
 
-![Footer](https://42core.media.illuminateam.com/readmeFooter-42getnexline.png)
+![Footer](https://42core.media.illuminateam.com/readmeFooter-42getnextline.png)
