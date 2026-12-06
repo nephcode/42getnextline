@@ -8,11 +8,19 @@ _This activity has been created as part of the 42 curriculum by nephcohe_
 
 ## DESCRIPTION
 
+![Header](https://42core.media.illuminateam.com/readmeHr-42getnextline.png)
+
 ## INSTRUCTIONS
+
+![Header](https://42core.media.illuminateam.com/readmeHr-42getnextline.png)
 
 ## RESOURCES
 
+![Header](https://42core.media.illuminateam.com/readmeHr-42getnextline.png)
+
 ## AI LLM
+
+![Header](https://42core.media.illuminateam.com/readmeHr-42getnextline.png)
 
 <!-- FOOTER -->
 
