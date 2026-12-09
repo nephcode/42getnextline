@@ -3,10 +3,17 @@
 /*                                                             /#/  |#/|#|    */
 /*   get_next_line.h                                          /#/   |/ |#|    */
 /*                                                           /#/      /#/     */
+<<<<<<< HEAD
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:12:24 by nephcohe             |#######| |#|/#|    */
 /*   Updated: 2026/12/08 11:12:55 by nephcohe                   |#|  NEPH     */
+=======
+/*   By: nephcohe <nephcohe@learner.42.tech>                /#/      /#/      */
+/*                                                         /#/____  |#| /|    */
+/*   Created: 2026/12/09 18:48:23 by nephcohe             |#######| |#|/#|    */
+/*   Updated: 2026/12/09 18:48:29 by nephcohe                   |#|  NEPH     */
+>>>>>>> 8a0b81d (in progress)
 /*                                                                            */
 /* ************************************************************************** */
 
