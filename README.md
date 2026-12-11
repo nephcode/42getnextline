@@ -35,15 +35,15 @@ https://github.com/nephcode/42unitest.git # /getnextline folder
 Please use the flags like `cc -flag functionName -o programName`
 
 ```bash
-cc -Wall -Wextra -Werror get_next_line.c get_next_line.h get_next_line_utils.c -o get_next_line_utils
+cc -Wall -Wextra -Werror get_next_line.c get_next_line.h get_next_line_utils.c -o getnextline
 ```
 
 Memory leaks //
 
 ```bash
-valgrind --leaks-check=full ./getnextline 5 # add watch
+valgrind --leaks-check=full ./getnextline # add watch
 
-watch valgrind --leaks-check=full ./getnextline 5
+watch valgrind --leaks-check=full ./getnextline
 ```
 
 ## RESOURCES
@@ -62,17 +62,12 @@ Follow my work **[BuilInPublic](https://github.com/users/nephcode/projects/8)**
 | Funcheck   | [git@froz/funcheck](https://github.com/froz42/funcheck)             | checking functions calls return protections |
 | Valgrind   | [valgrind.org](valgrind.org)                                        | Analysis leaks C functions                  |
 
-
-
 ## AI LLM
 
 ![Header](https://42core.media.illuminateam.com/readmeHr-42getnextline.png)
 
-Generate a notebook with  gemini : **pocdcat** and **cheatsheet**
-
+Generate a notebook with gemini : **pocdcat** and **cheatsheet**
 
 <!-- FOOTER -->
 
 ![Footer](https://42core.media.illuminateam.com/readmeFooter-42getnextline.png)
-
-
