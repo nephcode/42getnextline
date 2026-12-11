@@ -6,17 +6,19 @@
 /*   By: nephcohe <nephcohe@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/09 19:44:37 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/09 20:41:14 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/11 06:01:53 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
-#ifndef GET_NEXT_LINE
-# define GET_NEXT_LINE
+#ifndef GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
 
-# define BUFFER 1000
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1000
+# endif
 # define DELIMITER '\n'
 
+# include <stdlib.h>
 # include <unistd.h>
-# include
 
 typedef struct s_list
 {
