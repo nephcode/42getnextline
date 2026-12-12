@@ -6,6 +6,24 @@ _This activity has been created as part of the 42 curriculum by nephcohe_
 
 # GET NEXT LINE
 
+<p align="center">
+  <strong>DRAFT. CRAFT. GRAFT.</strong>
+</p>
+
+<p align="center">
+  <i>From strategic vision to technical execution.</i>
+</p>
+
+<p align="center">
+  <a href="https://github.com/users/nephcode/projects/8">
+    <img
+      src="https://github.com/nephcode/nephcode/blob/main/.github/images/build.svg"
+      alt="Build in Public"
+      height="70"
+    />
+  </a>
+</p>
+
 ## DESCRIPTION
 
 ![Header](https://42core.media.illuminateam.com/readmeHr-42getnextline.png)
@@ -14,6 +32,37 @@ prototype
 
 ```bash
 char *get_next_line(int fd);
+```
+
+| type     | function                | file                  | description                                 |
+| -------- | ----------------------- | --------------------- | ------------------------------------------- |
+| `char`   | `get_next_line(int fd)` | get_next_line.c       | read orchestration                          |
+| `size_t` | `nephlen()`             | get_next_line_utils.c | delimiter detection                         |
+| `nil`    | `nephbuffer()`          | get_next_line_utils.c | `malloc` `read` read a bloc & stash on `\n` |
+| `t_list` | `**nephstash(t_list)`   | get_next_line_utils.c | `malloc` add a node                         |
+| `nil`    | `nephline()`            | get_next_line_utils.c | `malloc` copy characters => display         |
+| `void`   | ` nephclear()`          | get_next_line.c       | `free` clear functions memories allocations |
+
+### filetype
+
+|    Mime | Behavior            |
+| ------: | :------------------ |
+|  `.txt` | read line by line   |
+|    `.c` | read line by line   |
+| `.json` | read line by line " |
+|  `.zip` | indefined behavior  |
+|  `.png` | indefined behavior  |
+
+### Type s_list
+
+like a libft type but here, we use a char type to skip the cast `node->content[index]` VS `((char *)node->content)[index]`
+
+```
+typedef struct s_list
+{
+    char            *content;
+    struct s_list   *next;
+}   t_list;
 ```
 
 ## INSTRUCTIONS
