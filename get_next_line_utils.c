@@ -6,7 +6,7 @@
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:15:37 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/15 13:38:03 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/15 15:07:03 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,20 +62,55 @@ t_list	*nephstash(t_list **stash, char *buffer)
 }
 
 /* ---------------------------------------------------------------------------*/
-void	nephline(void)
+char	*nephline(t_list *stash)
 {
-	//
+	char	*line;
+	size_t	lenght;
+	size_t	index;
+	size_t	count;
+
+	lenght = nephlen(stash);
+	if (lenght == 0)
+		return (NULL);
+	line = malloc(sizeof(char) * (lenght + 1));
+	if (!line)
+		return (NULL);
+	count = 0;
+	while (stash && count < lenght)
+	{
+		index = 0 while (stash->content[index]
+				&& count < lenght) line[count++] = stash->content[index++];
+		stash = stash->next;
+	}
+	line[count] = '\0';
+	return (line);
 }
 
 /* ---------------------------------------------------------------------------*/
-t_list	*nephbuffer(void)
+void	nephplus(void)
 {
-	//
 }
 /* ---------------------------------------------------------------------------*/
-void	nephclear(t_list **stash)
+void	nephbuffer(inf file, t_list **stash)
 {
-	//
+	char *buffer int reader;
+	while (!nephlen(*stash) || ((*stash) && nephplus(*stash) != DELIMITER))
+	{
+		buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+		if (!buffer)
+			return (0);
+		reader = (int)read(file, buffer, BUFFER_SIZE);
+		if (reader <= 0)
+		{
+			free(buffer);
+			return (0);
+		}
+		buffer[reader] = DELIMITER;
+		if (!nephstash(stash, buffer);
+				return (0);
+	}
 }
+/* ---------------------------------------------------------------------------*/
+
 /* ************************************************************************** */
 /* ************************************************************************** */
