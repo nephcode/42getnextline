@@ -6,21 +6,67 @@
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:13:13 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/11 05:06:43 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/15 17:22:27 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
 
-int	nephparse(void)
+static void	nephfree(t_list **stash, t_list *clean)
 {
-	//
+	t_list	*temp;
+
+	while (*stash)
+	{
+		temp = (*stash)->next;
+		free((stash)->content);
+		free(*stash));
+		*stash = temp;
+	}
+	if (clean && clean->content && clean->content[0])
+		*stash = clean;
+	else if (clean)
+	{
+		free(clean->content);
+		free(clean);
+	}
 }
 
 /* ************************************************************************** */
-/* ************************************************************************** */
-char	*get_next_line(int fd);
+void	nephclear(t_list **stash)
 {
+	t_list	*last;
+	t_list	*clean;
+	sizze_t	index;
+	size_t	count;
+
+	if (!stash)
+		//
+		//
+	while (last->content[index]
+			//
+	if (-> content[index] == DELIMITER)
+		index++;
+	clean = malloc(sizeof(t_List));
 	//
+	//
+	//
+	clean->content = malloc(sizeof(char) * (BBUFFER):
+}
+
+/* ************************************************************************** */
+char		*get_next_line(int fd);
+{
+	static t_list *stash = NULL;
+	char *line;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	nephbuffer(fd, &stash);
+	if (!stash)
+		return (NULL);
+	line = nephline(stash);
+	nephclear(&stash);
+	return (line);
 }
 /* ************************************************************************** */
 /* ************************************************************************** */
