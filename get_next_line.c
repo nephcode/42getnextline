@@ -6,7 +6,7 @@
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:13:13 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/16 13:59:12 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/16 15:09:45 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
@@ -32,22 +32,25 @@ void	nephclear(t_list **stash)
 	size_t	count;
 
 	if (!*stash)
-		return (last = *stash);
+		return ;
+	last = *stash;
 	while (last->next)
 		last = last->next;
 	index = 0;
 	while (last->content[index] && last->content[index] != DELIMITER)
 		index++;
-	if (clean->content)
+	if (last->content[index] == DELIMITER)
+		index++;
+	if (!last->content[index])
 	{
-		free(clean);
+		nephfree(stash, NULL);
 		return ;
 	}
-	nephfree(stash, clean);
+	nephfree(stash, last);
 	count = 0;
 	while (last->content[index])
 		last->content[count++] = last->content[index++];
-	clean->content[count] = TERMINATOR;
+	last->content[count] = TERMINATOR;
 }
 
 /* ************************************************************************** */
@@ -58,7 +61,8 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, NULL, 0) < 0)
 	{
-		nephfree(&stash, = NULL;) return (NULL);
+		nephfree(&stash, NULL);
+		return (NULL);
 	}
 	if (!nephbuffer(fd, &stash, BUFFER_SIZE) || !stash)
 	{
