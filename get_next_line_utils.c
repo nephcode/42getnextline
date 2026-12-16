@@ -6,27 +6,33 @@
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:15:37 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/15 16:01:20 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/16 09:51:03 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
 /* ************************************************************************** */
-size_t	nephlen(t_list *temp)
+size_t	nephlimit(t_list *temp, int *found)
 {
 	size_t	lenght;
 	size_t	index;
 
 	lenght = 0;
+	if (found)
+		*found = 0;
 	while (temp)
 	{
 		index = 0;
 		while (temp->content[index])
 		{
-			if (temp->content[index] == DELIMITER)
-				return (lenght + 1);
 			lenght++;
+			if (temp->content[index] == DELIMITER)
+			{
+				if (found)
+					*found = 1;
+				return (lenght);
+			}
 			index++;
 		}
 		temp = temp->next;
@@ -68,7 +74,7 @@ char	*nephline(t_list *stash)
 	size_t	index;
 	size_t	count;
 
-	lenght = nephlen(stash);
+	lenght = nephlimit(stash, VAR);
 	if (lenght == 0)
 		return (NULL);
 	line = malloc(sizeof(char) * (lenght + 1));
@@ -87,6 +93,7 @@ char	*nephline(t_list *stash)
 }
 
 /* ---------------------------------------------------------------------------*/
+/*
 int	nephplus(t_list *stash)
 {
 	int	index;
@@ -104,28 +111,28 @@ int	nephplus(t_list *stash)
 	}
 	return (0);
 }
-
+*/
 /* ---------------------------------------------------------------------------*/
 void	nephbuffer(int file, t_list **stash)
 {
 	char	*buffer;
 	int		reader;
 
-	while (!nephlen(*stash) || ((*stash) && nephplus(*stash) != DELIMITER))
-	{
-		buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-		if (!buffer)
-			return ;
-		reader = (int)read(file, buffer, BUFFER_SIZE);
-		if (reader <= 0)
+	while (!nephlimit(*stash, VAR) || nephlimit(*stash, VAR) != DELIMITER))
 		{
-			free(buffer);
-			return ;
+			buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+			if (!buffer)
+				return ;
+			reader = (int)read(file, buffer, BUFFER_SIZE);
+			if (reader <= 0)
+			{
+				free(buffer);
+				return ;
+			}
+			buffer[reader] = DELIMITER;
+			if (!nephstash(stash, buffer))
+				return ;
 		}
-		buffer[reader] = DELIMITER;
-		if (!nephstash(stash, buffer))
-			return ;
-	}
 }
 /* ---------------------------------------------------------------------------*/
 
