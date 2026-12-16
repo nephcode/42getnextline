@@ -6,7 +6,7 @@
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:13:13 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/15 17:22:27 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/16 09:18:28 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 #include "get_next_line.h"
@@ -18,8 +18,8 @@ static void	nephfree(t_list **stash, t_list *clean)
 	while (*stash)
 	{
 		temp = (*stash)->next;
-		free((stash)->content);
-		free(*stash));
+		free((*stash)->content);
+		free(*stash);
 		*stash = temp;
 	}
 	if (clean && clean->content && clean->content[0])
@@ -36,21 +36,31 @@ void	nephclear(t_list **stash)
 {
 	t_list	*last;
 	t_list	*clean;
-	sizze_t	index;
+	size_t	index;
 	size_t	count;
 
 	if (!stash)
-		//
-		//
-	while (last->content[index]
-			//
-	if (-> content[index] == DELIMITER)
+		return ;
+	last = *stash;
+	while (last->next)
+		last = last->next;
+	index = 0;
+	while (last->content[index] && last->content[index] != DELIMITER)
 		index++;
-	clean = malloc(sizeof(t_List));
-	//
-	//
-	//
-	clean->content = malloc(sizeof(char) * (BBUFFER):
+	clean = malloc(sizeof(t_list));
+	if (!clean)
+		return ;
+	clean->content = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!clean->content)
+	{
+		free(clean);
+		return ;
+	}
+	count = 0;
+	while (last->content[index])
+		clean->content[count++] = last->content[index++];
+	clean->content[count] = '\0';
+	nephfree(stash, clean);
 }
 
 /* ************************************************************************** */

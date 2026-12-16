@@ -6,7 +6,7 @@
 /*   By: nephcohe <nephcohe@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/09 19:44:37 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/11 06:01:53 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/16 09:14:49 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef GET_NEXT_LINE_H
@@ -22,13 +22,18 @@
 
 typedef struct s_list
 {
-	void			*content;
+	char			*content;
 	struct s_list	*next;
 }					t_list;
 
 /* PROTOTYPES *************************************************************** */
 char				*get_next_line(int fd);
 
+size_t				nephlen(char *ln);
+type				nephline(void);
+type				nephstash(void);
+type				nephbuffer(void);
+type				nephclear(void);
 /* ************************************************************************** */
 #endif
 
