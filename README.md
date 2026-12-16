@@ -34,14 +34,15 @@ prototype
 char *get_next_line(int fd);
 ```
 
-| type     | function                | file                  | description                                 |
-| -------- | ----------------------- | --------------------- | ------------------------------------------- |
-| `char`   | `get_next_line(int fd)` | get_next_line.c       | read orchestration                          |
-| `size_t` | `nephlen()`             | get_next_line_utils.c | delimiter detection                         |
-| `nil`    | `nephbuffer()`          | get_next_line_utils.c | `malloc` `read` read a bloc & stash on `\n` |
-| `t_list` | `**nephstash(t_list)`   | get_next_line_utils.c | `malloc` add a node                         |
-| `nil`    | `nephline()`            | get_next_line_utils.c | `malloc` copy characters => display         |
-| `void`   | ` nephclear()`          | get_next_line.c       | `free` clear functions memories allocations |
+| Return type | Function                                  | File                  | Description                                         |
+| ----------- | ----------------------------------------- | --------------------- | --------------------------------------------------- |
+| `char *`    | `get_next_line(int fd)`                   | get_next_line.c       | Reading orchestration (YEAH)                        |
+| `size_t`    | `nephlimit(t_list *stash, int *found)`    | get_next_line_utils.c | Line length and delimiter                           |
+| `int`       | `nephbuffer(int file, t_list **stash)`    | get_next_line_utils.c | Reads and fills the stash // delimiter or EOF       |
+| `t_list *`  | `nephstash(t_list **stash, char *buffer)` | get_next_line_utils.c | Allocates and appends a new node                    |
+| `char *`    | `nephline(t_list *stash)`                 | get_next_line_utils.c | Allocates and extracts the next line                |
+| `void`      | `nephclear(t_list **stash)`               | get_next_line.c       | Cleans the stash and preserves remaining characters |
+| `void`      | `nephfree(t_list **stash, t_list *stop)`  | get_next_line.c       | Releases allocated nodes and buffers                |
 
 ### filetype
 
@@ -65,6 +66,13 @@ typedef struct s_list
 }   t_list;
 ```
 
+### Chain List and dereference strategy
+
+| type   | target    | comment                            |
+| ------ | --------- | ---------------------------------- |
+| t_list | `*stash`  | node is targeted = change content  |
+| t_list | `**stash` | change the pointer to head of list |
+
 ## INSTRUCTIONS
 
 ![Header](https://42core.media.illuminateam.com/readmeHr-42getnextline.png)
@@ -84,16 +92,22 @@ https://github.com/nephcode/42unitest.git # /getnextline folder
 Please use the flags like `cc -flag functionName -o programName`
 
 ```bash
-cc -Wall -Wextra -Werror get_next_line.c get_next_line.h get_next_line_utils.c -o getnextline
+cc -Wall -Wextra -Werror mainNephline.c get_next_line.c get_next_line_utils.c libftprintf.a -o gnl
 ```
+
+test
+
+````bash
+
+
 
 Memory leaks //
 
 ```bash
-valgrind --leaks-check=full ./getnextline # add watch
+valgrind --leaks-check=full ./gnl # add watch
 
-watch valgrind --leaks-check=full ./getnextline
-```
+watch valgrind --leaks-check=full ./gnl
+````
 
 ## RESOURCES
 
@@ -103,19 +117,20 @@ The best ressources are mine and the others are beautiful. Below, the complete s
 
 Follow my work **[BuilInPublic](https://github.com/users/nephcode/projects/8)**
 
-| Type       | Source                                                              | Why                                         |
-| :--------- | :------------------------------------------------------------------ | :------------------------------------------ |
-| 42 Jacuzzi | [git@nephcode/42jacuzzi](https://github.com/nephcode/42jacuzzi.git) | Some tricks for 42 student                  |
-| 42 Unitest | [git@nephcode/42unitest](https://github.com/nephcode/42unitest.git) | Test with my main.c                         |
-| Tripouille | [git@tripouille](https://github.com/Tripouille)                     | Test for Libft                              |
-| Funcheck   | [git@froz/funcheck](https://github.com/froz42/funcheck)             | checking functions calls return protections |
-| Valgrind   | [valgrind.org](valgrind.org)                                        | Analysis leaks C functions                  |
+| Type       | Source                                                                     | Why                                         |
+| :--------- | :------------------------------------------------------------------------- | :------------------------------------------ |
+| 42 Jacuzzi | [git@nephcode/42jacuzzi](https://github.com/nephcode/42jacuzzi.git)        | Some tricks for 42 student                  |
+| 42 Unitest | [git@nephcode/42unitest](https://github.com/nephcode/42unitest.git)        | Personal Test with my main.c                |
+| 42 Cli     | [git@github.com:brunogo25/42-cli.git](https://github.com/brunogo25/42-cli) | Unofficial beautiful tester                 |
+| Funcheck   | [git@froz/funcheck](https://github.com/froz42/funcheck)                    | checking functions calls return protections |
+| Valgrind   | [valgrind.org](valgrind.org)                                               | Analysis leaks C functions                  |
 
 ## AI LLM
 
 ![Header](https://42core.media.illuminateam.com/readmeHr-42getnextline.png)
 
-Generate a notebook with gemini : **pocdcat** and **cheatsheet**
+- Generate a notebook with gemini : **pocdcat** and **cheatsheet**
+- Debug my deference `F***` `*type` `&pointer`
 
 <!-- FOOTER -->
 
