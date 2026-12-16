@@ -6,7 +6,7 @@
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:15:37 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/16 12:10:21 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/16 14:01:31 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ char	*nephline(t_list *stash)
 			line[count++] = stash->content[index++];
 		stash = stash->next;
 	}
-	line[count] = '\0';
+	line[count] = TERMINATOR;
 	return (line);
 }
 
@@ -111,7 +111,7 @@ void	nephbuffer(int file, t_list **stash, size_t size)
 			free(buffer);
 			return (0);
 		}
-		buffer[reader] = '\0';
+		buffer[reader] = TERMINATOR;
 		new = nephstash(stash, buffer);
 		if (!new)
 			return (0);

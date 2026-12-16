@@ -6,7 +6,7 @@
 /*   By: nephcohe <nephcohe@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/09 19:44:37 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/16 12:34:32 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/16 14:00:25 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 #ifndef GET_NEXT_LINE_H
@@ -16,7 +16,7 @@
 #  define BUFFER_SIZE 1000
 # endif
 # define DELIMITER '\n'
-# define TERMINATER '\0'
+# define TERMINATOR '\0'
 
 # include <stdlib.h>
 # include <unistd.h>
