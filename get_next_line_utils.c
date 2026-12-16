@@ -6,7 +6,7 @@
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:15:37 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/16 09:51:03 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/16 12:10:21 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,10 @@
 /* ************************************************************************** */
 size_t	nephlimit(t_list *temp, int *found)
 {
-	size_t	lenght;
+	size_t	length;
 	size_t	index;
 
-	lenght = 0;
+	length = 0;
 	if (found)
 		*found = 0;
 	while (temp)
@@ -26,18 +26,18 @@ size_t	nephlimit(t_list *temp, int *found)
 		index = 0;
 		while (temp->content[index])
 		{
-			lenght++;
+			length++;
 			if (temp->content[index] == DELIMITER)
 			{
 				if (found)
 					*found = 1;
-				return (lenght);
+				return (length);
 			}
 			index++;
 		}
 		temp = temp->next;
 	}
-	return (lenght);
+	return (length);
 }
 
 /* ---------------------------------------------------------------------------*/
@@ -70,21 +70,21 @@ t_list	*nephstash(t_list **stash, char *buffer)
 char	*nephline(t_list *stash)
 {
 	char	*line;
-	size_t	lenght;
+	size_t	length;
 	size_t	index;
 	size_t	count;
 
-	lenght = nephlimit(stash, VAR);
-	if (lenght == 0)
+	length = nephlimit(stash, NULL);
+	if (length == 0)
 		return (NULL);
-	line = malloc(sizeof(char) * (lenght + 1));
+	line = malloc(length + 1));
 	if (!line)
 		return (NULL);
 	count = 0;
-	while (stash && count < lenght)
+	while (stash && count < length)
 	{
 		index = 0;
-		while (stash->content[index] && count < lenght)
+		while (stash->content[index] && count < length)
 			line[count++] = stash->content[index++];
 		stash = stash->next;
 	}
@@ -93,47 +93,33 @@ char	*nephline(t_list *stash)
 }
 
 /* ---------------------------------------------------------------------------*/
-/*
-int	nephplus(t_list *stash)
-{
-	int	index;
-
-	while (stash)
-	{
-		while (stash->content[index])
-		{
-			index = 0;
-			if (stash->content[index] == DELIMITER)
-				return (1);
-			index++;
-		}
-		stash = stash->next;
-	}
-	return (0);
-}
-*/
-/* ---------------------------------------------------------------------------*/
-void	nephbuffer(int file, t_list **stash)
+void	nephbuffer(int file, t_list **stash, size_t size)
 {
 	char	*buffer;
 	int		reader;
+	int		found;
+	t_list	*new;
 
-	while (!nephlimit(*stash, VAR) || nephlimit(*stash, VAR) != DELIMITER))
+	nephlimit(*stash, &found) while (!found)
+	{
+		buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+		if (!buffer)
+			return (0);
+		reader = (int)read(file, buffer, BUFFER_SIZE);
+		if (reader <= 0)
 		{
-			buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-			if (!buffer)
-				return ;
-			reader = (int)read(file, buffer, BUFFER_SIZE);
-			if (reader <= 0)
-			{
-				free(buffer);
-				return ;
-			}
-			buffer[reader] = DELIMITER;
-			if (!nephstash(stash, buffer))
-				return ;
+			free(buffer);
+			return (0);
 		}
+		buffer[reader] = '\0';
+		new = nephstash(stash, buffer);
+		if (!new)
+			return (0);
+		nephlimit(new, &found);
+	}
+	return (1);
 }
+
 /* ---------------------------------------------------------------------------*/
 
 /* ************************************************************************** */
