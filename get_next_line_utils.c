@@ -6,7 +6,7 @@
 /*   By: nephcohe <nepcohen@learner.42.tech>                /#/      /#/      */
 /*                                                         /#/____  |#| /|    */
 /*   Created: 2026/12/08 11:15:37 by nephcohe             |#######| |#|/#|    */
-/*   Updated: 2026/12/16 14:01:31 by nephcohe                   |#|  NEPH     */
+/*   Updated: 2026/12/16 14:32:58 by nephcohe                   |#|  NEPH     */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ char	*nephline(t_list *stash)
 	length = nephlimit(stash, NULL);
 	if (length == 0)
 		return (NULL);
-	line = malloc(length + 1));
+	line = malloc(length + 1);
 	if (!line)
 		return (NULL);
 	count = 0;
@@ -93,14 +93,15 @@ char	*nephline(t_list *stash)
 }
 
 /* ---------------------------------------------------------------------------*/
-void	nephbuffer(int file, t_list **stash, size_t size)
+int	nephbuffer(int file, t_list **stash, size_t size)
 {
 	char	*buffer;
-	int		reader;
+	ssize_t	reader;
 	int		found;
 	t_list	*new;
 
-	nephlimit(*stash, &found) while (!found)
+	nephlimit(*stash, &found);
+	while (!found)
 	{
 		buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 		if (!buffer)
@@ -119,8 +120,6 @@ void	nephbuffer(int file, t_list **stash, size_t size)
 	}
 	return (1);
 }
-
-/* ---------------------------------------------------------------------------*/
 
 /* ************************************************************************** */
 /* ************************************************************************** */
